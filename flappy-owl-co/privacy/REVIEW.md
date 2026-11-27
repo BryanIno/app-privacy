@@ -1,26 +1,21 @@
 # Flappy Owl & Co — auditoría de privacidad
 
-Fecha: 9 de noviembre de 2026. Registro técnico de mantenimiento; no forma parte
-de la política dirigida al jugador.
+Fecha: 26 de noviembre de 2026 (actualizado desde la revisión inicial del 9 de noviembre de 2026 por integración de Google Play Games Services v2). Registro técnico de mantenimiento; no forma parte de la política dirigida al jugador.
 
 ## Alcance y evidencia
 
-Proyecto inspeccionado: `../copy-flappy-bird`, Godot 4.5.1, versión 1.0.0,
-paquete `com.byka.vuelonocturno`. El repositorio del juego no tiene commits;
-la auditoría se apoya en archivos locales y en los AAB release examinados.
+Proyecto inspeccionado: `../copy-flappy-bird`, Godot 4.5.1, versión 1.0.0 (`versionCode` 4), paquete `com.byka.vuelonocturno`.
 
 | Elemento | Evidencia y resultado |
 | --- | --- |
-| Datos persistentes | `scripts/save_store.gd`: récord (`player.best`), sonido, personaje e idioma en `user://vuelo_nocturno.cfg`; escritura temporal y renombrado. |
-| Datos durante la partida | `scripts/main.gd` y `scripts/run_model.gd`: estado y puntuación en memoria, sin historial persistente ni reanudación tras cerrar. |
+| Datos persistentes locales | `scripts/save_store.gd`: récord (`player.best`), personajes desbloqueados, estadísticas acumuladas, sonido (solo local), personaje, idioma e `install_id` aleatorio local en `user://vuelo_nocturno.cfg`; escritura temporal y renombrado. |
+| Sincronización en la nube | `scripts/cloud_sync.gd` + `scripts/cloud_merge.gd` + `addons/GodotPlayGameServices` v3.4.0 (`com.google.android.gms:play-services-games-v2:21.0.0`): inicio de sesión automático/manual con perfil de Google Play Juegos y archivo `flappy_owl_main_save` en Saved Games (récord, desbloqueados, estadísticas, personaje e idioma; excluye sonido local). |
+| Datos durante la partida | `scripts/main.gd` y `scripts/run_model.gd`: física y estado en memoria, sin llamadas de red durante `State.PLAYING` ni reanudación a mitad de vuelo. |
 | Idioma del dispositivo | `scripts/game_locale.gd`: consulta local de `OS.get_locale_language()` para la opción automática. |
-| Red | Revisión de scripts, escenas, configuración y dependencias: sin solicitudes HTTP, sockets, backend ni servicios de seguimiento. Los enlaces legales se abren por acción del usuario con `OS.shell_open`. |
-| Permisos | `export_presets.cfg`: Internet desactivado. Manifiestos de los AAB anteriores y del nuevo: sin entradas `uses-permission`. |
-| Copias | `user_data_backup/allow=false`; manifiestos con `android:allowBackup="false"`. Sin cuentas ni sincronización del desarrollador. |
-| SDK | Motor Godot y componentes estándar Android. Sin plugins ni SDK de anuncios, analítica, cuentas, pagos o informes de fallos identificados en el código y el paquete inspeccionado. |
-| Protección local | Archivo de configuración sin cifrado adicional del juego; almacenamiento privado Android. No se promete cifrado propio ni acceso remoto para borrar o recuperar el récord. |
-| Identidad y contacto | Bryan Inostroza — BYKA Tech, Chile; `bryan.inostroza.dev@gmail.com`, coherente con los Términos existentes y la identidad confirmada en su revisión. |
-| Soporte | Correo voluntario, separado del juego. Se explican dirección, mensaje, adjuntos, finalidad de respuesta y seguimiento, proveedores y solicitud de eliminación. No se inventa un plazo automático de borrado ni una configuración del buzón que no se ha auditado. |
+| Permisos | `export_presets.cfg`: `INTERNET` y `ACCESS_NETWORK_STATE` activados exclusivamente para Google Play Games Services; `user_data_backup/allow=false` (`android:allowBackup="false"`). |
+| SDK | Motor Godot + plugin MIT `GodotPlayGameServices` conectado al SDK oficial Google Play Games Services v2. Sin anuncios, compras integradas, analítica propia ni seguimiento publicitario. |
+| Identidad y contacto | Bryan Inostroza — BYKA Tech, Chile; `bryan.inostroza.dev@gmail.com`. |
+| Eliminación | Borrado local desde Ajustes de Android y borrado en la nube desde la app Google Play Juegos (*Configuración > Tus datos > Eliminar cuenta y datos de Play Juegos*). |
 | Sitio | HTML estático con CSS y fuentes del repositorio; sin JavaScript, formularios, cookies añadidas ni analítica. GitHub Pages registra IP para seguridad según su documentación. |
 
 No se cambia el identificador del paquete ni el nombre técnico del archivo de

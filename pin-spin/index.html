@@ -13,49 +13,54 @@
       <article aria-labelledby="titulo-politica">
         <header>
           <h1 id="titulo-politica">Política de privacidad de PIN / SPIN</h1>
-          <p>Última actualización: <time datetime="2026-11-08">8 de noviembre de 2026</time></p>
+          <p>Última actualización: <time datetime="2026-11-27">27 de noviembre de 2026</time></p>
         </header>
         <section aria-labelledby="identificacion">
           <h2 id="identificacion">1. Identificación y funcionamiento</h2>
-          <p>PIN / SPIN es un juego para Android desarrollado por BYKA Tech. Esta política corresponde a la versión inicial 1.0 de la aplicación <code>com.pinspin.circletarget</code>. El juego permite superar niveles y funciona sin conexión a Internet. No requiere registro ni inicio de sesión.</p>
-          <p>El responsable es BYKA Tech. Para consultas de privacidad puedes escribir a <a href="mailto:bryan.inostroza.dev@gmail.com">bryan.inostroza.dev@gmail.com</a>.</p>
+          <p>PIN / SPIN es un juego para Android desarrollado y publicado por Bryan Inostroza bajo el nombre BYKA Tech (paquete <code>com.pinspin.circletarget</code>, versión 1.2). El juego puede utilizarse íntegramente sin conexión a Internet ni registro obligatorio. En dispositivos Android compatibles, integra <strong>Google Play Games Services v2</strong> para iniciar sesión con tu perfil de jugador de Google Play y sincronizar tu progreso en la nube.</p>
+          <p>El responsable del tratamiento es BYKA Tech (Chile). Para consultas de privacidad o soporte puedes escribir a <a href="mailto:bryan.inostroza.dev@gmail.com">bryan.inostroza.dev@gmail.com</a>.</p>
         </section>
         <section aria-labelledby="recopilacion">
-          <h2 id="recopilacion">2. Información recopilada y uso</h2>
-          <p>El juego no solicita datos personales ni identificadores del dispositivo y no transmite información del juego fuera del dispositivo. BYKA Tech no recibe datos de uso, progreso ni diagnóstico a través de la aplicación. El progreso y las preferencias se utilizan localmente para mantener los niveles desbloqueados y aplicar la configuración elegida.</p>
+          <h2 id="recopilacion">2. Información tratada y finalidades</h2>
+          <p>El progreso y las preferencias se tratan exclusivamente para mantener tus niveles, récords, rachas diarias, aspectos desbloqueados y configuración, así como para recuperarlos o fusionarlos sin pérdida al cambiar de teléfono, reinstalar la aplicación o volver a conectarte tras jugar sin conexión.</p>
+          <p>BYKA Tech no opera servidores propios de cuentas, no utiliza esta información para elaborar perfiles comerciales o publicitarios y no vende ni comparte tus datos de juego con anunciantes.</p>
         </section>
         <section aria-labelledby="almacenamiento">
-          <h2 id="almacenamiento">3. Información almacenada localmente</h2>
-          <p>PIN / SPIN guarda en el almacenamiento privado de la aplicación el nivel más alto completado y las preferencias de idioma, sonido y tema. Las partidas en curso no se guardan. Estos datos permanecen en el dispositivo y la aplicación no los envía a BYKA Tech.</p>
+          <h2 id="almacenamiento">3. Almacenamiento local y sincronización en Google Play Games</h2>
+          <p>En el almacenamiento interno privado del dispositivo (<code>pin_spin.cfg</code>) se guardan tu progreso de niveles (nivel más alto superado y estrellas de 1 a 3 por nivel), tus récords del modo Carrera (mejor nivel alcanzado y máxima cantidad de pines clavados), el estado del Desafío diario (última fecha completada, racha actual, mejor racha y total completados) y tus preferencias de idioma (español, inglés o portugués de Brasil), sonido, vibración háptica, tema visual y aspecto de pin, junto con marcas de tiempo de actualización. Las partidas en curso se procesan únicamente en memoria y no se guardan a mitad de nivel.</p>
+          <p>Si inicias sesión con <strong>Google Play Games Services</strong> (automáticamente según tus ajustes de Google Play Juegos o manualmente desde Configuración), el SDK de Google Play autentica tu perfil de jugador y lee o guarda en tu cuenta de Google un archivo de Partidas guardadas / Saved Games (<code>pin_spin_save_v1</code>) con esos mismos datos de progreso, estrellas, récords de Carrera, racha diaria, cosméticos desbloqueados y preferencias. BYKA Tech no almacena copias de ese archivo en servidores propios.</p>
         </section>
         <section aria-labelledby="terceros">
-          <h2 id="terceros">4. Servicios de terceros y publicidad</h2>
-          <p>El juego utiliza el motor Godot y bibliotecas de Android para funcionar. No incorpora publicidad, AdMob, Firebase, Google Analytics, Sentry ni servicios de análisis o seguimiento identificados en esta versión.</p>
-          <p>Al seleccionar la política de privacidad en Configuración se abre esta página en el navegador u otra aplicación compatible. La visita requiere conexión y es independiente del juego: el navegador, el proveedor de conexión y el alojamiento de la página pueden tratar información técnica, como la dirección IP, conforme a sus propias políticas.</p>
+          <h2 id="terceros">4. Servicios de terceros y visitas web</h2>
+          <p>El juego utiliza el motor Godot y el complemento de código abierto <code>GodotPlayGameServices</code> (licencia MIT), que conecta con el SDK oficial Google Play Games Services v2 de Google. No incorpora publicidad, AdMob, compras integradas, Firebase Analytics, Google Analytics ni Sentry.</p>
+          <p>El inicio de sesión y el almacenamiento en la nube de Partidas guardadas los gestiona Google conforme a su política de privacidad y a la configuración de tu cuenta de Google Play Juegos. Según la documentación de Google, el SDK de Google Play Games Services puede recopilar información de identidad del perfil de jugador (como nombre de jugador y avatar) y datos técnicos de uso y diagnóstico para mantener, proteger y mejorar el servicio. Consulta la <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.</p>
+          <p>Al abrir esta política de privacidad desde Configuración se lanza el navegador de tu dispositivo. La visita web es independiente del juego: esta página se aloja en GitHub Pages, que registra la dirección IP con fines de seguridad sin añadir cookies, analítica ni formularios. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a>.</p>
         </section>
         <section aria-labelledby="permisos">
           <h2 id="permisos">5. Permisos del dispositivo</h2>
-          <p>La versión Android examinada no declara permisos de Android, incluido el permiso de Internet. Tampoco solicita acceso a la cámara, el micrófono, la ubicación, los contactos ni los archivos personales.</p>
+          <p>La aplicación declara permisos estándar de red (<code>INTERNET</code> y comprobación de estado de red del SDK de Google Play Services) con el único propósito de autenticar tu perfil de jugador y sincronizar el progreso guardado cuando existe conexión. No solicita acceso a la cámara, el micrófono, la ubicación, los contactos ni el almacenamiento compartido.</p>
         </section>
         <section aria-labelledby="conservacion">
           <h2 id="conservacion">6. Conservación y eliminación</h2>
-          <p>El progreso y las preferencias se conservan en el dispositivo mientras permanezcan los datos de la aplicación. Puedes eliminarlos desde los ajustes de Android al borrar los datos de PIN / SPIN o al desinstalar el juego. Esto también elimina el progreso y las preferencias guardadas. La copia de seguridad de la aplicación está desactivada en la configuración Android de esta versión.</p>
+          <p>Los datos locales permanecen en tu dispositivo hasta que borres los datos de la aplicación desde Ajustes de Android (<em>Aplicaciones &gt; PIN / SPIN &gt; Almacenamiento &gt; Borrar datos</em>) o desinstales el juego. La copia de seguridad automática genérica del sistema Android está desactivada para evitar conflictos con la sincronización dedicada de Partidas guardadas.</p>
+          <p>Los datos sincronizados en la nube permanecen en tu cuenta de Google Play Juegos hasta que decidas eliminarlos. Para borrar el progreso en la nube, abre la aplicación <strong>Google Play Juegos</strong> en tu dispositivo &gt; <em>Configuración</em> &gt; <em>Tus datos</em> &gt; <em>Eliminar cuenta y datos de Play Juegos</em> y pulsa <strong>Eliminar</strong> junto a <strong>Pin Spin</strong>. Consulta la <a href="https://support.google.com/googleplay/answer/9130646?hl=es">guía oficial de Google para borrar los datos de Play Juegos</a>.</p>
         </section>
         <section aria-labelledby="seguridad">
-          <h2 id="seguridad">7. Seguridad y tratamiento de información</h2>
-          <p>El juego guarda su configuración en el almacenamiento privado de la aplicación y no incorpora un servidor propio para recibir los datos del juego. Si nos escribes por correo, utilizaremos la información que incluyas para responder tu consulta y gestionar el seguimiento necesario.</p>
+          <h2 id="seguridad">7. Seguridad y comunicaciones de soporte</h2>
+          <p>El archivo local está protegido por los controles de acceso del espacio privado de Android, y las comunicaciones entre el SDK de Google Play Games Services y los servidores de Google utilizan canales cifrados gestionados por Google Play Services. Ningún sistema ofrece una garantía absoluta de seguridad.</p>
+          <p>Si nos escribes por correo electrónico, utilizaremos tu dirección y el contenido del mensaje únicamente para responder tu consulta, prestar soporte y realizar el seguimiento necesario.</p>
         </section>
         <section aria-labelledby="menores">
           <h2 id="menores">8. Privacidad de menores</h2>
-          <p>El juego no solicita información personal ni tiene cuentas o funciones para compartir información. Si un padre, madre o tutor tiene consultas sobre la privacidad de un menor, puede escribir al correo indicado en esta política.</p>
+          <p>El juego no solicita la edad ni incorpora formularios propios de recogida de datos personales. La disponibilidad de Google Play Games Services está sujeta a las restricciones y controles parentales configurados en la cuenta de Google del dispositivo (como Google Family Link). Si un padre, madre o tutor tiene consultas sobre la privacidad de un menor, puede escribir al correo indicado en esta política.</p>
         </section>
         <section aria-labelledby="cambios">
           <h2 id="cambios">9. Cambios en esta política</h2>
-          <p>Esta política puede actualizarse si cambian las funciones del juego o sus prácticas de privacidad. La versión actualizada se publicará en esta página con la fecha de revisión correspondiente.</p>
+          <p>Esta política puede actualizarse si cambian las funciones del juego, los proveedores integrados o los requisitos legales. La versión vigente se publicará en esta misma URL con la fecha de revisión correspondiente.</p>
         </section>
         <section aria-labelledby="contacto">
-          <h2 id="contacto">10. Contacto</h2>
-          <p>Para consultas sobre la privacidad de PIN / SPIN, contacta a BYKA Tech en <a href="mailto:bryan.inostroza.dev@gmail.com">bryan.inostroza.dev@gmail.com</a>.</p>
+          <h2 id="contacto">10. Contacto y derechos</h2>
+          <p>Para consultas sobre privacidad o para ejercer derechos de acceso, rectificación o eliminación respecto de comunicaciones enviadas a soporte según la legislación aplicable, contacta a Bryan Inostroza — BYKA Tech en <a href="mailto:bryan.inostroza.dev@gmail.com">bryan.inostroza.dev@gmail.com</a>.</p>
         </section>
       </article>
     </main>

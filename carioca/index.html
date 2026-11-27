@@ -6,7 +6,7 @@
     <title>Política de Privacidad — Carioca</title>
     <meta
       name="description"
-      content="Política de privacidad de la aplicación Carioca."
+      content="Política de privacidad de la aplicación Carioca para Android."
     />
     <link rel="stylesheet" href="../styles.css" />
     <link
@@ -21,7 +21,7 @@
           <h1 id="titulo-politica">Política de Privacidad de Carioca</h1>
           <p>
             Última actualización:
-            <time datetime="2026-11-02">2 de noviembre de 2026</time>
+            <time datetime="2026-11-27">27 de noviembre de 2026</time>
           </p>
         </header>
         <section aria-labelledby="identificacion">
@@ -31,55 +31,121 @@
             bajo la marca BYKA Tech. Contacto de privacidad y soporte:
             <a href="mailto:bryan.inostroza.dev@gmail.com"
               >bryan.inostroza.dev@gmail.com</a
-            >, dirección publicada actualmente en Google Play y en la política
-            vigente.
+            >, dirección publicada en Google Play y en esta política.
           </p>
           <p>
-            Aplicación: Carioca para Android. Alcance: versión 1.2.0 con
-            multijugador Online, además de sus modos locales.
+            Aplicación: Carioca para Android (<code>com.bryanino.cariocagame</code>).
+            Alcance: modos locales, multijugador Online y sincronización opcional
+            de progreso en la nube mediante Google Play Games Services.
           </p>
         </section>
         <section aria-labelledby="funcionamiento">
           <h2 id="funcionamiento">2. Funcionamiento general</h2>
           <p>
-            El modo multijugador Online requiere Internet y utiliza el servidor
+            Puedes jugar contra bots o con otras personas en el mismo
+            dispositivo sin cuentas propias del desarrollador. El modo
+            multijugador Online requiere Internet y utiliza el servidor
             <strong>https://api-carioca.bryaninostroza.cl</strong>, mediante
-            conexiones cifradas HTTPS/WSS. Permite crear y unirse a salas,
-            sincronizar partidas y recuperar una sesión Online guardada. No hay
-            registro de cuentas, correo de acceso ni contraseña de cuenta. La
-            sesión temporal de una sala no es un perfil permanente ni una cuenta
-            de Google Play Games.
+            conexiones cifradas HTTPS/WSS, para crear y unirse a salas,
+            sincronizar partidas y recuperar una sesión Online activa.
           </p>
           <p>
-            La aplicación puede intentar recuperar una sesión Online previa al
-            abrirse y conectarse a los servicios de anuncios aunque elijas jugar
-            localmente. Que una partida sea offline no significa que todos los
-            servicios de la aplicación estén desconectados.
+            En dispositivos Android compatibles, Carioca integra además
+            <strong>Google Play Games Services v2</strong> para permitirte
+            iniciar sesión con tu perfil de jugador de Google Play y respaldar o
+            recuperar tu progreso local y preferencias en la nube (Partidas
+            guardadas / Saved Games).
+          </p>
+          <p>
+            La aplicación puede comprobar el inicio de sesión de Google Play
+            Juegos, intentar recuperar una sesión Online previa al abrirse y
+            conectarse a los servicios de anuncios aunque elijas jugar una
+            partida local. Que una partida sea offline no significa que todos
+            los servicios de la aplicación estén desconectados.
           </p>
         </section>
         <section aria-labelledby="cuenta">
-          <h2 id="cuenta">3. Cuenta y sesiones</h2>
+          <h2 id="cuenta">
+            3. Cuentas, sesiones Online y Google Play Games Services
+          </h2>
           <p>
-            Carioca no requiere registro ni inicio de sesión ni crea cuentas
-            permanentes. Las sesiones temporales de una sala permiten
-            identificar al participante y recuperar su conexión. La contraseña
-            opcional de sala no es una contraseña de cuenta. La cuenta de Google
-            Play utilizada para descargar la aplicación es independiente.
+            Carioca no exige crear una cuenta propia con correo ni contraseña en
+            servidores de BYKA Tech. Las sesiones temporales de una sala Online
+            solo identifican al participante durante el ciclo de vida de esa
+            sala, y la contraseña opcional de una sala privada no es una
+            contraseña de cuenta personal.
+          </p>
+          <p>
+            De forma opcional (automática según la configuración de Google Play
+            Juegos en tu dispositivo o manual desde Configuración), la
+            aplicación utiliza el SDK oficial de Google Play Games Services para
+            autenticar tu perfil de jugador de Google Play (identificador de
+            jugador <code>playerId</code> y nombre visible
+            <code>displayName</code>) con el fin de sincronizar tu progreso
+            guardado. Si en un mismo dispositivo cambias a un perfil de Google
+            Play distinto al que estaba vinculado localmente, la aplicación te
+            permite elegir entre usar el progreso remoto de la nueva cuenta o
+            fusionar ambos progresos.
           </p>
         </section>
         <section aria-labelledby="datos-locales">
-          <h2 id="datos-locales">4. Datos locales del juego</h2>
+          <h2 id="datos-locales">
+            4. Datos locales y sincronización en Google Play Games
+          </h2>
           <p>
-            Puedes jugar contra bots o con otras personas en el mismo
-            dispositivo sin que esas partidas necesiten el servidor de Carioca.
-            Las reglas, cartas, jugadas y puntuaciones de esos modos se procesan
-            localmente. La app conserva preferencias, idioma, presets y progreso
-            de desbloqueo en el almacenamiento local de Android.
+            Las reglas, cartas, jugadas y puntuaciones de las partidas contra
+            bots o en el mismo dispositivo se procesan localmente. La aplicación
+            conserva en el almacenamiento interno de Android tus preferencias,
+            idioma, tema, velocidad de bots, disposición de cartas, apodo
+            Online, presets personalizados de reglas y progreso de desbloqueo de
+            dificultades.
+          </p>
+          <p>
+            Cuando inicias sesión con Google Play Games Services, la aplicación
+            lee y guarda en el servicio de Partidas guardadas (Saved Games) de
+            tu cuenta de Google una instantánea (<code>carioca_save_v1</code>)
+            que contiene:
+          </p>
+          <ul>
+            <li>
+              <strong>Progresión y desbloqueables:</strong> historial de
+              desafíos Base completados contra bots (identificador de partida,
+              dificultad, resultado de victoria y fecha), niveles de dificultad
+              de bot desbloqueados (<code>BEGINNER</code>,
+              <code>INTERMEDIATE</code>, <code>EXPERT</code>,
+              <code>MASTER</code>) e identificadores locales aleatorios de
+              perfil utilizados únicamente para fusionar progreso entre
+              dispositivos sin duplicar partidas.
+            </li>
+            <li>
+              <strong>Preferencias configuradas:</strong> tema visual, velocidad
+              de bots, disposición de la mano en vertical, preferencia de idioma
+              y apodo Online configurado, junto con sus marcas de tiempo de
+              actualización.
+            </li>
+            <li>
+              <strong>Presets personalizados de reglas:</strong> configuraciones
+              de reglas guardadas por el jugador y marcas de eliminación con
+              fecha para sincronizar cambios entre dispositivos.
+            </li>
+          </ul>
+          <p>
+            Este archivo de progreso en la nube es almacenado y gestionado por
+            Google en tu cuenta de Google Play Juegos; BYKA Tech no guarda ese
+            respaldo de progreso individual en el servidor de multijugador de
+            Carioca. Según la documentación de Google, el SDK de Google Play
+            Games Services también puede recopilar información del perfil de
+            jugador (como nombre de jugador y avatar) y datos técnicos de uso y
+            diagnóstico para mantener, asegurar y mejorar el servicio, conforme
+            a la
+            <a href="https://policies.google.com/privacy"
+              >política de privacidad de Google</a
+            >.
           </p>
         </section>
         <section aria-labelledby="conexion">
-          <h2 id="conexion">5. Multijugador y persistencia</h2>
-          <p>Para operar las salas y partidas se transmiten y procesan:</p>
+          <h2 id="conexion">5. Multijugador Online y persistencia en servidor</h2>
+          <p>Para operar las salas y partidas Online se transmiten y procesan:</p>
           <ul>
             <li>
               El nombre o apodo que introduces y los nombres de sala. Elige un
@@ -153,18 +219,24 @@
         <section aria-labelledby="finalidades">
           <h2 id="finalidades">7. Finalidades y destinatarios</h2>
           <p>
-            Los datos Online se utilizan para ofrecer las partidas, comprobar
-            acceso y reglas, sincronizar jugadores, recuperar sesiones, prevenir
+            Los datos de sincronización en Google Play Games se utilizan
+            exclusivamente para conservar tu progresión contra bots, presets y
+            preferencias entre dispositivos o reinstalaciones y resolver
+            conflictos tras jugar sin conexión. Los datos del modo Online se
+            utilizan para ofrecer las partidas multijugador, comprobar acceso y
+            reglas, sincronizar jugadores, recuperar sesiones, prevenir
             duplicados y proteger el servicio. Los participantes de tu sala
-            reciben la información pública descrita. El operador del servidor y
-            los proveedores de infraestructura tratan los datos necesarios para
-            alojar y operar el servicio. No se envían deliberadamente apodos,
-            manos o puntuaciones como parámetros personalizados de los anuncios.
+            reciben la información pública descrita. El operador del servidor,
+            Google (para Play Games Services y Mobile Ads) y los proveedores de
+            infraestructura tratan los datos necesarios para operar sus
+            respectivos servicios. No se envían deliberadamente apodos, manos,
+            progresión o puntuaciones como parámetros personalizados de los
+            anuncios.
           </p>
           <p>
-            La app no incluye chat, mensajería, pagos ni apuestas con dinero
-            real. Los nombres visibles y las reglas elegidas para una sala se
-            comunican a sus participantes.
+            La app no incluye chat libre, mensajería privada, pagos ni apuestas
+            con dinero real. Los nombres visibles y las reglas elegidas para una
+            sala se comunican a sus participantes.
           </p>
         </section>
         <section aria-labelledby="admob">
@@ -208,7 +280,8 @@
           <p>
             La capa propia de eventos de producto no tiene un proveedor de
             analítica conectado. Esto no excluye la medición de Google Mobile
-            Ads ni los registros de operación del servidor.
+            Ads, los datos operativos del SDK de Google Play Games Services ni
+            los registros de operación del servidor Online.
           </p>
           <p>
             Carioca incluye una integración opcional con Sentry para diagnóstico
@@ -229,13 +302,28 @@
           <p>
             Los datos locales persistentes permanecen según el uso de la app
             hasta que se sustituyan, se eliminen mediante los controles
-            disponibles o se borre su almacenamiento desde Android. Borrar el
-            almacenamiento restablece preferencias y progreso y elimina la copia
-            local de la sesión;
+            disponibles o se borre el almacenamiento de la aplicación desde
+            Ajustes de Android. Borrar el almacenamiento local restablece
+            preferencias y progreso en ese teléfono y elimina la copia local de
+            la sesión;
             <strong
-              >no equivale a abandonar ni a borrar una sala del servidor</strong
-            >. Android tiene desactivada la copia de seguridad de datos de la
-            app.
+              >no equivale a abandonar ni a borrar una sala del servidor Online
+              ni elimina por sí solo el respaldo en Google Play Juegos</strong
+            >. Android tiene desactivada la copia de seguridad genérica del
+            sistema para evitar conflictos con la sincronización dedicada.
+          </p>
+          <p>
+            <strong>Eliminación del progreso en Google Play Games:</strong> para
+            borrar los datos guardados en la nube asociados a tu perfil de
+            jugador, abre la aplicación <strong>Google Play Juegos</strong> en
+            tu dispositivo &gt; <em>Configuración</em> &gt;
+            <em>Tus datos</em> &gt;
+            <em>Eliminar cuenta y datos de Play Juegos</em> y pulsa
+            <strong>Eliminar</strong> junto a <strong>Carioca</strong>. Consulta
+            también la
+            <a href="https://support.google.com/googleplay/answer/9130646?hl=es"
+              >guía oficial de Google para borrar datos de Play Juegos</a
+            >.
           </p>
           <p>
             Las salas Online tienen un ciclo de vida configurable. Al finalizar
@@ -244,25 +332,22 @@
             elimina las salas que cumplen sus criterios de caducidad. La
             eliminación de una sala en PostgreSQL elimina también sus
             confirmaciones de acciones asociadas. No hay un historial personal
-            remoto permanente accesible desde la app ni un botón de eliminación
-            inmediata de datos remotos.
+            remoto permanente en servidores de BYKA Tech ni un botón de
+            eliminación inmediata de datos remotos de salas.
           </p>
           <p>
-            Cerrar el menú o la app no constituye abandono definitivo.
-            <strong>Abandonar partida</strong> usa el flujo del servidor: puede
-            cancelar una partida para todos y no garantiza el borrado inmediato
-            de todos los datos. La duración de una ventana de reconexión no es
-            un plazo de eliminación de datos.
+            Cerrar el menú o la app no constituye abandono definitivo de una
+            sala Online. <strong>Abandonar partida</strong> usa el flujo del
+            servidor: puede cancelar una partida para todos y no garantiza el
+            borrado inmediato de todos los datos. La duración de una ventana de
+            reconexión no es un plazo de eliminación de datos.
           </p>
           <p>
             Las caducidades de las salas son configurables; sus valores de
             referencia no constituyen un plazo universal para registros técnicos
-            o copias de seguridad. La aplicación no ofrece un plazo fijo de
-            eliminación de esos registros y backups ni permite borrarlos desde
-            sus controles. Para consultar su conservación y tratamiento, utiliza
-            el contacto de privacidad. Google y, si está habilitado, Sentry
-            administran la conservación de sus servicios conforme a sus
-            políticas y configuración. No se garantiza eliminación inmediata.
+            o copias de seguridad de infraestructura. Google y, si está
+            habilitado, Sentry administran la conservación de sus servicios
+            conforme a sus políticas y configuración.
           </p>
         </section>
         <section aria-labelledby="audiencia">
@@ -270,22 +355,25 @@
           <p>
             Carioca es un juego de cartas social para público general, sin
             apuestas ni premios monetarios. Incluye publicidad y no tiene un
-            flujo específico de verificación de edad. Si un padre, madre o tutor
-            tiene dudas sobre la privacidad de un menor que utilice la
-            aplicación, puede contactar al desarrollador mediante el correo
-            indicado.
+            flujo propio de verificación de edad. La disponibilidad de Google
+            Play Games Services está sujeta a las restricciones y controles
+            parentales configurados en la cuenta de Google del dispositivo (como
+            Google Family Link). Si un padre, madre o tutor tiene dudas sobre la
+            privacidad de un menor que utilice la aplicación, puede contactar al
+            desarrollador mediante el correo indicado.
           </p>
         </section>
         <section aria-labelledby="seguridad">
           <h2 id="seguridad">13. Seguridad</h2>
           <p>
-            La conexión pública con el servidor de Carioca utiliza HTTPS/WSS. El
-            servidor procesa el estado completo para validar y sincronizar las
-            partidas; no es un sistema de cifrado de extremo a extremo entre
-            jugadores. Los proveedores externos aplican sus medidas de seguridad
-            conforme a sus políticas y configuración. No se garantiza seguridad
-            absoluta ni cifrado adicional del almacenamiento local o de las
-            copias de seguridad.
+            La conexión pública con el servidor de Carioca utiliza HTTPS/WSS, y
+            la comunicación con Google Play Games Services emplea canales
+            cifrados gestionados por Google Play Services. El servidor Online
+            procesa el estado completo para validar y sincronizar las partidas;
+            no es un sistema de cifrado de extremo a extremo entre jugadores.
+            Los proveedores externos aplican sus medidas de seguridad conforme a
+            sus políticas y configuración. No se garantiza seguridad absoluta ni
+            cifrado adicional del almacenamiento local.
           </p>
         </section>
         <section aria-labelledby="cambios">
@@ -303,15 +391,14 @@
             correspondan según la normativa aplicable, escribe a
             <a href="mailto:bryan.inostroza.dev@gmail.com"
               >bryan.inostroza.dev@gmail.com</a
-            >. Puedes indicar el apodo, código de sala y fecha aproximada para
-            ayudar a localizar una sesión;
+            >. Para sesiones del modo Online puedes indicar el apodo, código de
+            sala y fecha aproximada para ayudar a localizar una sesión;
             <strong>no envíes tokens de reconexión ni contraseñas</strong>. No
-            se promete que todos los datos puedan asociarse a una persona ni que
-            sigan disponibles si la sala ya caducó. No existe un formulario o
-            endpoint automático de eliminación; el contacto por correo no
-            acredita un proceso de borrado automatizado ni plazos de respuesta
-            garantizados. Las solicitudes sobre datos de Google están también
-            sujetas a sus mecanismos y políticas.
+            se promete que todos los datos de salas puedan asociarse a una
+            persona ni que sigan disponibles si la sala ya caducó. Las
+            solicitudes y controles sobre datos almacenados en Google Play Games
+            o Google Mobile Ads se rigen también por las herramientas y
+            políticas de Google.
           </p>
         </section>
       </article>
